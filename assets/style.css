@@ -4,9 +4,10 @@
 :root {
   --ink: #17212b;     /* main text */
   --muted: #627180;   /* softer grey text */
-  --line: #dce4eb;    /* borders */
+  --line: #A31B00;    /* borders */
   --paper: #f5f8fb;   /* page background */
-  --blue: #1769aa;
+  --newbackground: #FFDEAD;
+  --blue: #207A9E;	/* Sub-headings*/
   --blue2: #0e426d;
   --white: #fff;
   --mint: #dff4ee;
@@ -27,10 +28,12 @@ html {
 
 body {
   margin: 0;
-  background: var(--paper);
+  /*background: var(--paper);*/
+  background: var(--newbackground);
   color: var(--ink);
   /* size 16px, line spacing 1.65, then fonts to try in order */
-  font: 16px/1.65 Inter, ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+  /*font: 16px/1.65 Inter, ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;*/
+  font: 16px/1.65 Georgia, serif;
 }
 
 /* Links take the surrounding text colour, with no underline */
@@ -48,7 +51,7 @@ a {
 /* ===== TOP BAR ===== */
 header.site {
   background: #102b43;
-  color: orange;
+  color: white;
   padding: 18px 0;                  /* 18px top and bottom, 0 sides */
   border-bottom: 4px solid #42a5a0;
 }
@@ -82,7 +85,8 @@ header.site {
 
 /* ===== HERO (large banner at the top) ===== */
 .hero {
-  background: linear-gradient(125deg, #102b43, #1769aa); /* angled colour fade */
+  /* background: linear-gradient(125deg, #102b43, #1769aa);*/ /* angled colour fade */
+  background: linear-gradient(125deg, #C04000, #FFDEAD); /* angled colour fade */
   color: white;
   padding: 76px 0 70px;             /* top, sides, bottom */
 }
@@ -332,4 +336,24 @@ footer .wrap {
     align-items: flex-start;
     flex-direction: column;
   }
+}
+
+
+/* ===== CARD LOGOS ===== */
+.card.has-logo {
+  position: relative;
+  /* room for the logo: its size + 36px of spacing (56px if none is set) */
+  padding-left: calc(var(--logo-size, 56px) + 36px);
+  /* stops a big logo spilling out of a short card */
+  min-height: calc(var(--logo-size, 56px) + 40px);
+}
+
+.logo {
+  position: absolute;
+  left: 20px;
+  top: 50%;                      /* halfway down the card */
+  transform: translateY(-50%);   /* shift up by half the logo's height */
+  width: var(--logo-size, 56px);
+  height: var(--logo-size, 56px);
+  object-fit: contain;
 }
