@@ -10,6 +10,7 @@
   --blue2: #0e426d;
   --white: #fff;
   --mint: #dff4ee;
+  --orange: #FFA500;
 }
 
 /* ===== BASICS ===== */
@@ -47,7 +48,7 @@ a {
 /* ===== TOP BAR ===== */
 header.site {
   background: #102b43;
-  color: white;
+  color: orange;
   padding: 18px 0;                  /* 18px top and bottom, 0 sides */
   border-bottom: 4px solid #42a5a0;
 }
