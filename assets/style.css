@@ -357,3 +357,30 @@ footer .wrap {
   height: var(--logo-size, 56px);
   object-fit: contain;
 }
+
+/* ===== DETAIL PAGE IMAGES ===== */
+.company-logo {
+  display: block;
+  width: var(--logo-size, 220px);   /* 220px wide if no size is set */
+  max-width: 100%;                  /* never wider than the box */
+  height: auto;                     /* keeps the proportions */
+  margin: 0 auto 24px;
+}
+
+.work-photo {
+  margin: 0;
+}
+
+.work-photo img {
+  display: block;
+  width: var(--photo-size, 100%);   /* full width if no size is set */
+  max-width: 100%;                  /* never wider than the box */
+  margin: 0 auto;                   /* keeps a smaller photo centred */
+  border-radius: 12px;
+}
+
+.work-photo figcaption {
+  color: var(--muted);
+  font-size: .9rem;
+  text-align: center;
+}
