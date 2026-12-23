@@ -1,6 +1,6 @@
 /* ===== COLOURS =====
    Variables you can reuse anywhere with var(--name).
-   Change a vaalue here and it updates everywhere that uses it. */
+   Change a value here and it updates everywhere that uses it. */
 :root {
   --ink: #17212b;     /* main text */
   --muted: #627180;   /* softer grey text */
