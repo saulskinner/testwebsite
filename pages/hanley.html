@@ -5,10 +5,50 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Engineering Internship — Hanley Automation | Saul Skinner</title>
   <link rel="stylesheet" href="../assets/style.css">
+
+  <!-- Styles for this page only -->
+  <style>
+    /* Page background */
+    body {
+      background: #7D2990;
+    }
+
+    /* The big card */
+    .detail {
+      background: #ffffff;
+      border: 10px solid #AE2090;
+    }
+
+    /* Header background and the line under it */
+    header.site {
+      background: #AE2090;
+      border-bottom: 4px solid #FFE2FF;
+    }
+
+    /* Your name */
+    header.site .brand {
+      font-family: Arial, sans-serif;
+      font-size: 1.5rem;
+      color: #ffffff;
+    }
+
+    /* Header links */
+    header.site .navlinks a {
+      font-family: Arial, sans-serif;
+      font-size: 1.1rem;
+      color: #ffffff;
+    }
+
+    /* Header links on mouse-over */
+    header.site .navlinks a:hover {
+      color: #72CE9B;
+    }
+  </style>
 </head>
 
 <body>
 
+  <!-- Header -->
   <header class="site">
     <div class="wrap nav">
       <a class="brand" href="../index.html">SAUL SKINNER</a>
@@ -21,12 +61,18 @@
     </div>
   </header>
 
+  <!-- Main content -->
   <main class="wrap">
     <article class="detail">
       <a class="back" href="../index.html">← Back to portfolio</a>
+
+      <!-- Company logo -->
+      <img class="company-logo" src="../images/hanleyautomation_banner.jpg" alt="Hanley Automation Banner Logo" style="--logo-size: 600px;">
+
       <div class="kicker">Professional Experience</div>
-      <h1>Engineering Internship — Hanley Automation</h1>
-      <div class="meta">May–Jun 2025 · Ireland</div>
+      <h1 style="font-size: 2.5rem;">Engineering Internship - Hanley Automation</h1>
+      <div class="meta">May - Jun 2025 · Ireland</div>
+
       <p class="lead">Investigated PLC applications and modelled automated conveyor systems using Factory I/O and bit-logic.</p>
 
       <p>This placement focused on industrial automation concepts and the modelling of conveyor-system behaviour using PLC-related tools.</p>
@@ -36,9 +82,16 @@
         <li>Investigated programmable logic controller (PLC) applications.</li>
         <li>Modelled automated conveyor systems in Factory I/O using bit-logic.</li>
       </ul>
+
+      <!-- Picture of your work: add your file name, then delete the comment markers
+      <figure class="work-photo">
+        <img src="../images/hanley_work.jpg" alt="Work at Hanley Automation" style="--photo-size: 45%;">
+      </figure>
+      -->
     </article>
   </main>
 
+  <!-- Footer -->
   <footer>
     <div class="wrap">
       <span>Saul Skinner · Mechanical &amp; Manufacturing Engineer</span>
