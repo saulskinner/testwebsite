@@ -1,0 +1,101 @@
+/* Styles for the home page and the six section pages */
+:root {
+  --bg: #f6f9f9;       /* page background */
+  --ink: #10252b;      /* text */
+  --muted: #566c72;    /* smaller text */
+  --line: #d5e0e2;     /* dividers */
+  --accent: #007582;   /* hover and current page */
+}
+* { box-sizing: border-box; }
+body {
+  margin: 0;
+  background: var(--bg);
+  color: var(--ink);
+  font: 17px/1.5 "Instrument Sans", system-ui, sans-serif;
+}
+a { color: inherit; text-decoration: none; }
+a:hover, a:hover h2, [aria-current] { color: var(--accent); }
+main { max-width: 760px; margin: 0 auto; padding: 56px 24px; }
+h1 { font-size: clamp(2rem, 6vw, 3rem); font-weight: 500; line-height: 1.1; margin: 0 0 32px; }
+
+/* Home page */
+.home main { padding-top: 14vh; }
+.home h1 { font-size: clamp(3rem, 11vw, 6rem); font-weight: 600; letter-spacing: -.03em; }
+.menu a {
+  display: block;
+  padding: 16px 0;
+  border-top: 1px solid var(--line);
+  font-size: 1.4rem;
+  transition: padding .2s;
+}
+.menu a:hover { padding-left: 12px; }
+
+/* Top bar on section pages */
+header {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  gap: 12px 32px;
+  padding: 20px 24px;
+  border-bottom: 1px solid var(--line);
+}
+header nav { display: flex; flex-wrap: wrap; gap: 8px 20px; font-size: .95rem; }
+.name { font-weight: 600; }
+
+/* Lists on section pages */
+.item {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 20px;
+  padding: 24px 0;
+  border-top: 1px solid var(--line);
+}
+.item h2 { font-size: 1.35rem; font-weight: 500; margin: 0; }
+.item p { margin: 4px 0 0; color: var(--muted); }
+.item img { width: 72px; height: 72px; object-fit: contain; flex-shrink: 0; }
+
+/* ===== HOME: text on the left, slideshow on the right ===== */
+.home main {
+  max-width: none;
+  display: grid;
+  grid-template-columns: 2fr 1fr;    /* two equal halves */
+  align-items: center;
+  gap: 48px;
+  min-height: 100vh;
+  padding: 40px 10vw 40px 8vw;                 /* top, right, bottom, LEFT */
+}
+
+.slideshow {
+  position: relative;
+  height: 70vh;                      /* height of the logo area */
+  overflow: hidden;
+}
+
+.slideshow img {
+  position: absolute;
+  inset: 0;
+  margin: auto;                      /* centres the logo in the box */
+  width: var(--size, 100%);          /* LOGO SIZE */
+  height: var(--size, 100%);
+  object-fit: contain;
+  transform: translateX(150%);       /* waits off to the right */
+}
+
+/* Current image slides in */
+.slideshow img.show {
+  transform: translateX(0);
+  transition: transform .8s;
+}
+
+/* Old image slides out to the left */
+.slideshow img.leave {
+  transform: translateX(-150%);
+  transition: transform .8s;
+}
+
+/* Phones: slideshow goes underneath */
+@media (max-width: 720px) {
+  .home main { grid-template-columns: 1fr; }
+  .slideshow { height: 260px; }
+}

@@ -1,3 +1,5 @@
+@import url("https://fonts.googleapis.com/css2?family=Instrument+Sans:wght@400;500;600&display=swap");
+
 /* ===== COLOURS =====
    Variables you can reuse anywhere with var(--name).
    Change a value here and it updates everywhere that uses it. */
@@ -50,37 +52,38 @@ a {
 
 /* ===== TOP BAR ===== */
 header.site {
-  background: #2C3E50;
-  color: white;
-  padding: 18px 0;                  /* 18px top and bottom, 0 sides */
-  border-bottom: 4px solid #7F8C8D;
+  background: #f6f9f9;
+  color: #10252b;
+  padding: 20px 24px;
+  border-bottom: 1px solid #d5e0e2;
+  font: 17px/1.5 "Instrument Sans", system-ui, sans-serif;
 }
 
-/* Flexbox lines items up in a row */
-.nav {
+header.site .nav {
+  width: auto;                      /* full width, not the centred column */
+  margin: 0;
   display: flex;
-  justify-content: space-between;   /* name left, links right */
-  align-items: center;
-  gap: 20px;
+  flex-direction: row;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: stretch;
+  gap: 12px 32px;
 }
 
 .brand {
-  font-weight: 800;                 /* extra bold */
-  letter-spacing: .02em;            /* em is relative to the text size */
+  font-weight: 600;
 }
 
 .navlinks {
   display: flex;
-  gap: 20px;
-  flex-wrap: wrap;                  /* move to a new line if too narrow */
-  font-size: .92rem;                /* rem is relative to the page's base size */
-  color: #dceaf5;
+  flex-wrap: wrap;
+  gap: 8px 20px;
+  font-size: .95rem;
 }
 
-/* :hover applies while the mouse is over the element */
 .navlinks a:hover,
 .textlink:hover {
-  color: #7ee0d2;
+  color: #007582;
 }
 
 /* ===== HERO (large banner at the top) ===== */
@@ -277,12 +280,17 @@ main {
 }
 
 .detail h2 {
-  margin-top: 30px;
+  margin-top: 15px;
   font-size: 1.15rem;
 }
 
+.detail h3 {
+  margin-top: 15px;
+  font-size: 1.1rem;
+}
+
 .detail ul {
-  padding-left: 22px;               /* indent bullet points */
+  padding-left: 22px;             /* indent bullet points */
 }
 
 .back {
@@ -303,10 +311,11 @@ main {
 
 /* ===== FOOTER ===== */
 footer {
-  background: #102b43;
-  color: #cbd9e4;
+  background: #f6f9f9;
+  color: #000000;
   padding: 26px 0;
   font-size: .9rem;
+  border-top: 4px solid #000000; 
 }
 
 footer .wrap {
@@ -383,4 +392,65 @@ footer .wrap {
   color: var(--muted);
   font-size: .9rem;
   text-align: center;
+}
+
+
+/* 2 photos in a row */
+    .two-row-photos {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);   /* X equal columns */
+      gap: 16px;
+      margin: 24px 0 0;
+    }
+
+    .two-row-photos img {
+      width: 100%;
+      height: auto;             /* keeps each photo's own shape, no cropping */
+      align-self: center;       /* stops the shorter one being stretched */
+      margin: 0 auto;
+    }
+
+    /* Phones: one photo per row */
+    @media (max-width: 600px) {
+      .two-row-photos { grid-template-columns: 1fr; }
+    }
+
+
+/* 3 photos in a row */
+    .three-row-photos {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);   /* X equal columns */
+      gap: 16px;
+      margin: 24px 0 0;
+    }
+
+    .three-row-photos img {
+      width: 100%;
+      height: auto;             /* keeps each photo's own shape, no cropping */
+      align-self: center;       /* stops the shorter one being stretched */
+    }
+
+    /* Phones: one photo per row */
+    @media (max-width: 600px) {
+      .three-row-photos { grid-template-columns: 1fr; }
+    }
+
+/* ===== WIDE PHOTO: one large, centred photo ===== */
+.wide-photo {
+  margin: 24px 0 0;
+}
+
+.wide-photo img {
+  display: block;
+  width: var(--photo-size, 100%);   /* change per photo in the HTML */
+  max-width: 100%;
+  height: auto;                     /* no cropping */
+  margin: 0 auto;                   /* centres it */
+}
+
+.wide-photo figcaption {
+  text-align: center;
+  margin-top: 8px;           /* space below the photo */
+  color: var(--black);
+  font-size: .9rem;
 }
